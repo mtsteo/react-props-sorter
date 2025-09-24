@@ -223,6 +223,13 @@ const {
 1. Clique com o botão direito no editor
 2. Selecione uma das opções do "React Props Sorter"
 
+## 🔧 Gerar o arquivo .VSIX
+
+```bash
+# Isso vai gerar o arquivo que poder ser usado para instalar diretamente no VS code
+vsce package
+```
+
 ## 🔧 Desenvolvimento
 
 ```bash
