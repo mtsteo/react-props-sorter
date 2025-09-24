@@ -1,0 +1,120 @@
+{
+  "name": "react-props-sorter",
+  "displayName": "React Props Sorter",
+  "description": "Ordena props de componentes React e hooks customizados por tamanho",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "react",
+    "jsx",
+    "tsx",
+    "props",
+    "sort",
+    "format",
+    "hooks"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "react-props-sorter.sortJSXProps",
+        "title": "Sort JSX Props by Length",
+        "category": "React Props Sorter"
+      },
+      {
+        "command": "react-props-sorter.sortHookProps",
+        "title": "Sort Hook Props by Length",
+        "category": "React Props Sorter"
+      },
+      {
+        "command": "react-props-sorter.sortAllProps",
+        "title": "Sort All Props by Length",
+        "category": "React Props Sorter"
+      },
+      {
+        "command": "react-props-sorter.sortObjectProps",
+        "title": "Sort Object Properties by Length",
+        "category": "React Props Sorter"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "react-props-sorter.sortJSXProps",
+        "key": "ctrl+shift+alt+j",
+        "mac": "cmd+shift+alt+j",
+        "when": "editorTextFocus && (resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact)"
+      },
+      {
+        "command": "react-props-sorter.sortHookProps",
+        "key": "ctrl+shift+alt+h",
+        "mac": "cmd+shift+alt+h",
+        "when": "editorTextFocus && (resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact)"
+      },
+      {
+        "command": "react-props-sorter.sortAllProps",
+        "key": "ctrl+shift+alt+a",
+        "mac": "cmd+shift+alt+a",
+        "when": "editorTextFocus && (resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact)"
+      },
+      {
+        "command": "react-props-sorter.sortObjectProps",
+        "key": "ctrl+shift+alt+o",
+        "mac": "cmd+shift+alt+o",
+        "when": "editorTextFocus && (resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "react-props-sorter.sortJSXProps",
+          "when": "resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "react-props-sorter.sortHookProps",
+          "when": "resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "react-props-sorter.sortObjectProps",
+          "when": "resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact",
+          "group": "1_modification@3"
+        },
+        {
+          "command": "react-props-sorter.sortAllProps",
+          "when": "resourceLangId == javascript || resourceLangId == javascriptreact || resourceLangId == typescript || resourceLangId == typescriptreact",
+          "group": "1_modification@4"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint .",
+    "pretest": "npm run compile && npm run lint",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "eslint": "^8.0.0",
+    "mocha": "^10.2.0",
+    "typescript": "^4.9.4",
+    "vsce": "^1.103.1"
+  }
+}
